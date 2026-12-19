@@ -1,0 +1,16 @@
+# Local dev data store (production uses Supabase)
+.data/
+# One-off seed/import scripts (not part of the runtime app)
+scripts/
+# Secrets — env is configured in the Vercel dashboard, never uploaded
+.env
+.env*.local
+# Source design references / product docs (not needed at runtime)
+Design/
+*.png
+content-forge-*.md
+AGENTS.md
+claude-handoff-audit-prompt.md
+# misc
+*.log
+.DS_Store

@@ -1,0 +1,11 @@
+-- 0009 — add a "backlog" status to content_items.
+--
+-- Gives the Content Library (/content) a curated pick-and-choose bucket:
+-- select items → set to Backlog; Archive to remove. Mirrors the Idea Library's
+-- existing backlog concept at the content-item level.
+--
+-- NOTE: `alter type ... add value` cannot run inside a transaction block, so
+-- this migration is a single standalone statement. Apply it in the Supabase SQL
+-- editor (or any direct psql/service-role connection) — the app's publishable
+-- key cannot run DDL. Enum values are additive and permanent.
+alter type content_forge.content_status add value if not exists 'backlog' before 'idea';

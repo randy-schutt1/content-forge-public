@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/* ────────────────────────────────────────────────────────────
+   Content Forge — Design tokens
+   Dark navy/charcoal base, violet accent, premium SaaS feel.
+   ──────────────────────────────────────────────────────────── */
+@theme {
+  /* Surfaces */
+  --color-bg: #08080e;
+  --color-panel: #0c0c15;
+  --color-card: #12121d;
+  --color-card-2: #181826;
+  --color-elevated: #1c1c2b;
+
+  /* Borders */
+  --color-border: #20202f;
+  --color-border-strong: #2c2c40;
+
+  /* Text */
+  --color-fg: #ecedf2;
+  --color-muted: #9a9ab0;
+  --color-faint: #62627a;
+
+  /* Brand accent (violet) */
+  --color-accent: #7c5cff;
+  --color-accent-hover: #8d70ff;
+  --color-accent-press: #6a47f5;
+  --color-accent-fg: #ffffff;
+  --color-accent-2: #a855f7;
+  --color-accent-3: #ec4899;
+
+  /* Semantic */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #38bdf8;
+  --color-blue: #60a5fa;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Fonts */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Inter", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Subtle ambient gradient on the app background */
+  .cf-ambient {
+    background-image:
+      radial-gradient(1200px 600px at 12% -10%, rgba(124, 92, 255, 0.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(168, 85, 247, 0.07), transparent 55%);
+  }
+
+  ::selection {
+    background: rgba(124, 92, 255, 0.32);
+  }
+
+  /* Scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a52;
+    background-clip: padding-box;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-faint);
+  }
+}
+
+@layer utilities {
+  .cf-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .cf-glass {
+    background-color: color-mix(in oklab, var(--color-panel) 80%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .cf-accent-grad {
+    background-image: linear-gradient(135deg, #7c5cff 0%, #9b6bff 50%, #c44ff0 100%);
+  }
+  .cf-ring {
+    box-shadow: 0 0 0 1px var(--color-border);
+  }
+  .cf-focus {
+    outline: 2px solid color-mix(in oklab, var(--color-accent) 70%, transparent);
+    outline-offset: 1px;
+  }
+  /* Markdown blocks (playbooks, strategy docs) */
+  .cf-markdown {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+  .cf-markdown h1, .cf-markdown h2, .cf-markdown h3, .cf-markdown h4 {
+    color: var(--color-fg);
+    font-weight: 600;
+    margin: 1.25em 0 0.5em;
+    line-height: 1.3;
+  }
+  .cf-markdown h1 { font-size: 1.15rem; margin-top: 0.25em; }
+  .cf-markdown h2 { font-size: 1rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.3em; }
+  .cf-markdown h3 { font-size: 0.925rem; }
+  .cf-markdown p { margin: 0.6em 0; }
+  .cf-markdown ul, .cf-markdown ol { margin: 0.6em 0; padding-left: 1.4em; }
+  .cf-markdown ul { list-style: disc; }
+  .cf-markdown ol { list-style: decimal; }
+  .cf-markdown li { margin: 0.25em 0; }
+  .cf-markdown strong { color: var(--color-fg); font-weight: 600; }
+  .cf-markdown code {
+    background: var(--color-card-2);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+    font-size: 0.8em;
+  }
+  .cf-markdown blockquote {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 0.9em;
+    margin: 0.75em 0;
+    color: var(--color-faint);
+  }
+  .cf-markdown table { border-collapse: collapse; margin: 0.75em 0; width: 100%; font-size: 0.8rem; }
+  .cf-markdown th, .cf-markdown td { border: 1px solid var(--color-border); padding: 0.4em 0.6em; text-align: left; }
+  .cf-markdown th { color: var(--color-fg); background: var(--color-card-2); }
+  .cf-markdown a { color: var(--color-accent); text-decoration: underline; }
+  .cf-markdown hr { border: 0; border-top: 1px solid var(--color-border); margin: 1.25em 0; }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  /* Animations */
+  @keyframes cf-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .cf-fade-in {
+    animation: cf-fade-in 0.18s ease-out;
+  }
+  @keyframes cf-spin {
+    to { transform: rotate(360deg); }
+  }
+  .cf-spin {
+    animation: cf-spin 0.7s linear infinite;
+  }
+  @keyframes cf-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .cf-skeleton {
+    background: linear-gradient(90deg, var(--color-card) 0%, var(--color-card-2) 50%, var(--color-card) 100%);
+    background-size: 200% 100%;
+    animation: cf-shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes cf-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
